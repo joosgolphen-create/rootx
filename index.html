@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RootX · Laboratorio de Hacking</title>
+<style>
+:root{
+  --bg:#f4f7f5; --surface:#ffffff; --text:#14201a; --muted:#51615a; --accent:#0a7a43; --accent-ink:#ffffff; --border:#d3ddd7; --term:#0d1511; --term-text:#6dffa8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0a0f0c; --surface:#111a15; --text:#e4efe8; --muted:#8fa399; --accent:#3dff8b; --accent-ink:#06130b; --border:#1f2e26; --term:#050806; --term-text:#6dffa8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0a0f0c; --surface:#111a15; --text:#e4efe8; --muted:#8fa399; --accent:#3dff8b; --accent-ink:#06130b; --border:#1f2e26; --term:#050806; --term-text:#6dffa8; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:700;letter-spacing:.5px;color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.92rem}
+nav a:hover{color:var(--accent)}
+.hero{padding:48px 0 36px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 14px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:560px;font-size:1.1rem;margin:0 0 24px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);margin-left:10px}
+.term{background:var(--term);color:var(--term-text);border:1px solid var(--border);border-radius:10px;padding:18px;margin-top:34px;font-size:.9rem;overflow-x:auto}
+.term .dim{opacity:.6}
+.cursor{display:inline-block;width:9px;height:1em;background:var(--term-text);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+section{padding:40px 0}
+h2{font-size:1.6rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.05rem;color:var(--accent)}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.rules{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:20px 24px}
+.rules ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="logo mono">&gt;_ RootX</div>
+    <nav><a href="#areas">Áreas</a><a href="#reglas">Reglas</a><a href="#contacto">Contacto</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Aprendé a <span>pensar como un atacante</span> para defender mejor.</h1>
+    <p>Un espacio para practicar hacking ético y ciberseguridad en entornos controlados, con desafíos, herramientas y comunidad.</p>
+    <a class="btn" href="#areas">Explorar el laboratorio</a><a class="btn ghost" href="#contacto">Sumate</a>
+    <div class="term mono">
+      <div><span class="dim">$</span> whoami</div>
+      <div>estudiante_de_seguridad</div>
+      <div><span class="dim">$</span> ./rootx --modo=etico</div>
+      <div>[+] Entorno aislado listo. Alcance autorizado.</div>
+      <div><span class="dim">$</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+
+  <section id="areas">
+    <h2>Áreas de práctica</h2>
+    <p class="sub">Todo se practica en máquinas virtuales propias o plataformas pensadas para aprender.</p>
+    <div class="grid">
+      <div class="card"><h3>Seguridad web</h3><p>Cómo funcionan las vulnerabilidades web más comunes y cómo corregirlas.</p></div>
+      <div class="card"><h3>Redes</h3><p>Análisis de tráfico, protocolos y configuración segura de redes.</p></div>
+      <div class="card"><h3>Criptografía</h3><p>Fundamentos de cifrado, hashes y buenas prácticas de contraseñas.</p></div>
+      <div class="card"><h3>Forense digital</h3><p>Análisis de evidencia, registros y reconstrucción de incidentes.</p></div>
+      <div class="card"><h3>CTF</h3><p>Competencias tipo “capture the flag” para practicar en equipo.</p></div>
+      <div class="card"><h3>Linux y herramientas</h3><p>Terminal, scripting y manejo de herramientas de auditoría.</p></div>
+    </div>
+  </section>
+
+  <section id="reglas">
+    <div class="rules">
+      <h2>Código de ética</h2>
+      <ul>
+        <li>Solo se prueba en sistemas propios o con autorización por escrito.</li>
+        <li>Lo que se aprende se usa para proteger, nunca para dañar.</li>
+        <li>Las vulnerabilidades encontradas se reportan de forma responsable.</li>
+        <li>Se respeta la privacidad y los datos de las personas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p class="sub">¿Querés participar o proponer un desafío? Escribinos.</p>
+    <a class="btn" href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+  </section>
+
+  <footer>© 2026 RootX · Laboratorio de Hacking ético y ciberseguridad</footer>
+</div>
+</body>
+</html>
